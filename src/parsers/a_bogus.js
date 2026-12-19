@@ -60,7 +60,7 @@ function reset() {
 
 function write(e) {
     var a = "string" == typeof e ? function (e) {
-        n = encodeURIComponent(e)['replace'](/%([0-9A-F]{2})/g, (function (e, r) {
+        var n = encodeURIComponent(e)['replace'](/%([0-9A-F]{2})/g, (function (e, r) {
                 return String['fromCharCode']("0x" + r)
             }
         ))
@@ -199,6 +199,7 @@ function result_encrypt(long_str, num = null) {
             long_int = get_long_int(lound, long_str);
         }
         let key = i % 4;
+        let temp_int;
         switch (key) {
             case 0:
                 temp_int = (long_int & constant["0"]) >> 18;
