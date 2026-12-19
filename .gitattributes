@@ -1,0 +1,14 @@
+# 行尾符规范：仓库内与检出均统一 LF，覆盖本机 core.autocrlf 的 CRLF 转换。
+# `* text=auto eol=lf` 对所有文本文件生效（含无扩展名的 .gitignore 等），
+# 二进制文件由 text=auto 自动识别，不参与行尾转换。
+* text=auto eol=lf
+
+# 二进制文件显式声明（text=auto 已能识别，此处再确认一遍）
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
